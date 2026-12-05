@@ -1,18 +1,19 @@
 /* Vantis & Co — site styles (v26 design) */
-@font-face{font-family:'Liberation Serif';src:url(fonts/LiberationSerif-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Liberation Serif';src:url(fonts/LiberationSerif-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Liberation Sans';src:url(fonts/LiberationSans-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Liberation Sans';src:url(fonts/LiberationSans-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(fonts/CrimsonText-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(fonts/CrimsonText-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-SemiBold.woff) format('woff');font-weight:600 700;font-style:normal;font-display:swap}
 :root{
   --navy:#0F1B2E; --burg:#721B30; --burg-h:#5A1426; --cream:#F4EFE6; --light:#F9F7F2;
   --gold:#C9A45C; --ink:#14161C; --slate:#3A3B40; --line:#DDD4C3; --field:#B9AE99;
   --on-dark:#E6E0D4; --muted-dark:#BDB7AA;
-  --serif:'Liberation Serif','Times New Roman',Georgia,serif;
-  --sans:'Liberation Sans',Arial,Helvetica,sans-serif;
+  --serif:'Crimson Text',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--slate);font-family:var(--sans);font-size:16px;line-height:1.7}
+body{margin:0;background:#fff;color:var(--slate);font-family:var(--sans);font-size:15.5px;line-height:1.7}
 img{display:block;max-width:100%}
 a{color:var(--burg)} a:hover{color:var(--burg-h)}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;text-wrap:balance}
