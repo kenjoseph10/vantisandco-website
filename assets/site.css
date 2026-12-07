@@ -266,3 +266,6 @@ img.wide{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
   .page-intro{padding:32px 0 56px}
 }
 .hdr-right .btn{white-space:nowrap}
+.nav a.btn,.nav a.btn:hover{color:#fff}
+.book-hero{padding:120px 0}
+@media(max-width:640px){.book-hero{padding:36px 0 56px}.book-hero .book-row.lg .book-cover{width:150px}.book-hero .book-row{gap:22px}}
