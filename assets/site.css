@@ -23,14 +23,15 @@ p{margin:0 0 16px}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.04)}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:84px}
 .logo{font-family:var(--serif);font-size:22px;letter-spacing:3px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo span{color:var(--gold)}
 .logo:hover{color:var(--ink)}
-.logo img{display:block;width:190px;height:auto}
-.site-footer .logo img{width:200px}
-@media(max-width:640px){.site-header .logo img{width:160px}}
-.nav{display:flex;gap:20px;font-size:15px}
+.logo img{display:block;width:200px;height:auto}
+.site-header .logo{flex:0 0 auto;margin-right:18px}
+.site-footer .logo img{width:224px}
+@media(max-width:640px){.site-header .logo img{width:176px}}
+.nav{display:flex;gap:14px;font-size:14px}
 .nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:var(--burg)}
 .hdr-right{display:flex;align-items:center;gap:18px}
@@ -223,12 +224,12 @@ img.wide{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
 .review-note p{margin:0;font-style:italic;font-size:14px;color:#555}
 
 /* responsive */
-@media (max-width:1320px){
+@media (max-width:1400px){
   .nav{gap:14px;font-size:14px}
   .site-header .wrap{gap:18px}
 
 }
-@media (max-width:1120px){
+@media (max-width:1180px){
   .nav,.hdr-right .btn{display:none}
   .menu-btn{display:block}
   .nav.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:#fff;padding:18px 24px 26px;gap:14px;box-shadow:0 10px 20px rgba(0,0,0,.08);font-size:17px}
@@ -269,3 +270,65 @@ img.wide{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
 .nav a.btn,.nav a.btn:hover{color:#fff}
 .book-hero{padding:120px 0}
 @media(max-width:640px){.book-hero{padding:36px 0 56px}.book-hero .book-row.lg .book-cover{width:150px}.book-hero .book-row{gap:22px}}
+
+/* first screen on inner pages: photo + heading block fill exactly one screen, nothing cut off */
+.page-first{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px)}
+.page-first .band-img{flex:1 1 0;height:0;min-height:220px;max-height:none}
+.page-first .page-intro{flex:0 0 auto;padding:clamp(24px,4vh,44px) 0 clamp(28px,5vh,52px)}
+.page-first .h1{font-size:clamp(30px,2.9vw,44px);line-height:1.14}
+.page-first .page-intro p{margin-bottom:10px}
+.page-first .page-intro p[style*="margin-top:44px"]{margin-top:14px!important}
+.page-first .page-intro p[style*="margin-top:28px"]{margin-top:14px!important}
+@media (max-width:960px){.page-first{min-height:calc(100svh - 68px)}}
+@media (max-width:640px){.page-first{display:block;min-height:0}.page-first .band-img{height:260px;flex:none}}
+section.first-fit{padding:clamp(28px,5vh,64px) 0 clamp(40px,6vh,92px)}
+section.first-fit .h1{font-size:clamp(30px,2.9vw,44px)}
+.book-hero{padding:clamp(48px,9vh,120px) 0}
+/* consultation page: keep text and form on one screen on shorter laptop screens */
+@media (min-width:961px) and (max-height:900px){
+  section.first-fit .form-panel{padding:22px 28px}
+  section.first-fit .form-panel input[type=text],section.first-fit .form-panel input[type=email],section.first-fit .form-panel input[type=tel],section.first-fit .form-panel select,section.first-fit .form-panel textarea{padding:8px 11px;margin-bottom:11px}
+  section.first-fit .form-panel label{margin-bottom:4px}
+  section.first-fit .form-panel textarea{min-height:60px}
+  section.first-fit p{margin-bottom:10px}
+  section.first-fit .steps-list{margin:12px 0}
+  section.first-fit .law{margin-top:12px}
+}
+@media (min-width:961px) and (max-height:760px){
+  section.first-fit{padding-top:22px;padding-bottom:30px}
+  section.first-fit .h1{font-size:30px}
+  section.first-fit .form-panel textarea{min-height:48px}
+}
+/* Book and Consultation openings also fill exactly one screen, so the next section never shows on the first screen */
+@media (min-width:961px){
+  .book-hero{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;align-items:center;padding:clamp(32px,6vh,80px) 0}
+  .book-hero>.wrap{width:100%}
+  section.first-fit{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;align-items:center}
+  section.first-fit>.wrap{width:100%}
+}
+html{scroll-padding-top:100px}
+
+/* ---- Typography system v2 (14 Dec 2026): one scale, consistent labels ---- */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,h4,.h1,.h2,.h3,.statement,.law .txt,.quote{text-wrap:balance;font-feature-settings:"kern","liga"}
+p,li{text-wrap:pretty}
+/* labels: one size, one spacing */
+.eyebrow,.caption,.tag,.meta,.law .lbl,.card.note .more{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+/* body copy: 16px everywhere */
+.pillar p,.card.note p,.spot,.legal-block p,.legal-block li,.buyer p,.takeaways li,.sources li,.num-list p,.form-done p,.site-footer .tagline,.site-footer nav{font-size:16px}
+/* small text: 14px everywhere */
+.small,.stat p,.buy p,.centres p,.tier p,.form-panel .check,.form-panel label,.site-footer .copy,.site-footer .disc{font-size:14px}
+.form-panel .note{font-size:13px}
+/* sub-headings: two steps only */
+.h3,.pillar h3,.faq h3{font-size:22px;line-height:1.3}
+.card h3,.num-list h3,.buy h3,.centres h4,.tier h4{font-size:20px;line-height:1.3}
+/* comfortable reading width */
+.pillar p,.card.note p,.faq .item p,.legal-block p,.article p,.page-intro p{max-width:68ch}
+/* figures */
+.stat .n{font-variant-numeric:lining-nums proportional-nums;letter-spacing:.01em}
+
+
+/* ---- Mobile touch targets (14 Dec 2026) ---- */
+.site-header .logo{position:relative}
+.site-header .logo::after{content:"";position:absolute;inset:-13px -6px}
+@media (max-width:960px){.site-footer nav a{display:inline-block;padding:9px 0}}
