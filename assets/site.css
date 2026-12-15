@@ -332,3 +332,8 @@ p,li{text-wrap:pretty}
 .site-header .logo{position:relative}
 .site-header .logo::after{content:"";position:absolute;inset:-13px -6px}
 @media (max-width:960px){.site-footer nav a{display:inline-block;padding:9px 0}}
+
+/* Signature statement (homepage only) */
+.statement-lead{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--ink);margin:0 0 14px}
+.signature{font-family:var(--serif);font-size:42px;line-height:1.18;letter-spacing:-.005em;color:var(--burg);max-width:20ch;margin:0 auto;text-wrap:balance}
+@media (max-width:960px){.statement-lead{font-size:19px}.signature{font-size:29px}}
