@@ -337,3 +337,6 @@ p,li{text-wrap:pretty}
 .statement-lead{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--ink);margin:0 0 14px}
 .signature{font-family:var(--serif);font-size:42px;line-height:1.18;letter-spacing:-.005em;color:var(--burg);max-width:20ch;margin:0 auto;text-wrap:balance}
 @media (max-width:960px){.statement-lead{font-size:19px}.signature{font-size:29px}}
+
+/* keep "Co" as capital C, small o inside uppercase labels */
+.co{text-transform:none}
