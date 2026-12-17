@@ -36,6 +36,12 @@
 <label for="c1">Full Name</label><input id="c1" name="full_name" type="text" required autocomplete="name">
 <label for="c2">Email Address</label><input id="c2" name="email" type="email" required autocomplete="email">
 <label for="c3">Phone / WhatsApp Number</label><input id="c3" name="phone" type="tel" autocomplete="tel">
+<label for="c6">How would you like to speak?</label>
+<select id="c6" name="contact_method"><option>Phone call</option><option>Video call (Zoom or Teams)</option><option>WhatsApp call</option><option>Email first</option></select>
+<label for="c7">Best time to reach you</label>
+<select id="c7" name="preferred_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select>
+<label for="c8">Your time zone</label>
+<select id="c8" name="time_zone"><option value="">Select your time zone</option><option>United Kingdom (GMT)</option><option>Europe (CET)</option><option>Nigeria and West Africa (WAT, GMT+1)</option><option>South Africa (SAST, GMT+2)</option><option>United Arab Emirates (GST, GMT+4)</option><option>Thailand (ICT, GMT+7)</option><option>Other</option></select>
 <label for="c4">Market of Interest *</label>
 <select id="c4" name="market" required><option value="">Select a market</option><option>United Arab Emirates</option><option>Thailand</option><option>Southern Africa</option><option>Not sure yet</option></select>
 <label for="c5">Message</label><textarea id="c5" name="message"></textarea>
@@ -50,7 +56,7 @@
 <footer class="site-footer"><div class="wrap">
 <div class="top"><div><a class="logo" href="../index.html" aria-label="Vantis &amp; Co home"><img src="../assets/img/logo-vantis-white.svg" alt="Vantis &amp; Co" width="190" height="21"></a>
 <p class="tagline">Independent advisers on international property in the UAE, Thailand and Southern Africa.</p></div>
-<nav aria-label="Footer"><a href="../about/index.html">About</a><a href="../approach/index.html">Approach</a><a href="../markets/index.html">Markets</a><a href="../private-office/index.html">Private Office</a><a href="../book/index.html">The Book</a><a href="../insights/dubai/index.html">Insights: Dubai</a><a href="../insights/abu-dhabi/index.html">Insights: Abu Dhabi</a><a href="../legal/index.html">Legal</a><a href="../contact/index.html">Contact</a></nav></div>
+<nav aria-label="Footer"><a href="../about/index.html">About</a><a href="../approach/index.html">Approach</a><a href="../markets/index.html">Markets</a><a href="../private-office/index.html">Private Office</a><a href="../book/index.html">The Book</a><a href="../insights/dubai/index.html">Insights: Dubai</a><a href="../insights/abu-dhabi/index.html">Insights: Abu Dhabi</a><a href="../legal/index.html">Legal</a><a href="../safety/index.html">Your Money&#8217;s Safety</a><a href="../contact/index.html">Contact</a></nav></div>
 <p class="disc">The information contained within this website is provided for informational purposes only and does not constitute investment advice, financial advice, legal advice, tax advice, an offer to sell securities, or a solicitation of investment. Vantis &amp; Co works privately, through personal relationships. Any opportunity remains subject to suitability, the laws of your country, regulatory requirements and a review of the specific purchase. Please take independent professional advice before making any investment or financial decision.</p>
 <p class="copy">&copy; 2026 Vantis and Co Global Limited &middot; Company Registration No. 9714458 &middot; Registered in Nigeria &middot; All rights reserved. &middot; <a href="../legal/index.html#privacy">Privacy Policy</a></p>
 </div></footer>
@@ -65,5 +71,6 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
  });
 });
 </script>
+<nav class="mob-cta" aria-label="Quick contact"><a href="../confidential/index.html">Request Consultation</a><a href="https://wa.me/971545154551?text=Good%20day.%20I%20would%20like%20to%20request%20a%20confidential%20consultation%20with%20Vantis%20%26%20Co.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a></nav>
 </body>
 </html>
