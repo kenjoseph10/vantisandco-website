@@ -340,3 +340,13 @@ p,li{text-wrap:pretty}
 
 /* keep "Co" as capital C, small o inside uppercase labels */
 .co{text-transform:none}
+
+/* Mobile quick-contact bar (phones and small tablets) */
+.mob-cta{display:none}
+@media (max-width:960px){
+  .mob-cta{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid rgba(20,30,55,.12);box-shadow:0 -6px 18px rgba(0,0,0,.06);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .mob-cta a{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;letter-spacing:.02em;text-decoration:none;border-radius:2px}
+  .mob-cta a:first-child{background:var(--burg);color:#fff}
+  .mob-cta a:last-child{border:1px solid var(--navy,#14203a);color:var(--navy,#14203a)}
+  body{padding-bottom:76px}
+}
