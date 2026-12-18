@@ -350,3 +350,5 @@ p,li{text-wrap:pretty}
   .mob-cta a:last-child{border:1px solid var(--navy,#14203a);color:var(--navy,#14203a)}
   body{padding-bottom:76px}
 }
+
+.card.link{display:block;color:inherit;text-decoration:none}.card.link img{transition:opacity .3s}.card.link:hover img{opacity:.9}.card.link:hover h3{color:var(--burg)}
