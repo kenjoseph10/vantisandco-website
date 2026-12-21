@@ -54,15 +54,33 @@
 </button>
 <div class="film-cap"><h2>AKALA</h2><p>Selected for the Vantis Standard.</p><p class="film-meta">Film · 1 min 23 sec</p></div>
 </div></section>
-<div class="film-modal" id="film-modal" hidden><div class="film-frame"></div><button type="button" class="film-close" aria-label="Close the film">&times;</button></div>
+<div class="film-modal" id="film-modal" hidden><div class="film-frame">
+<div id="film-yt"></div>
+<button type="button" class="film-shield" aria-label="Pause or play the film"></button>
+<span class="film-paused" aria-hidden="true"></span>
+<div class="film-end" hidden><img src="../assets/img/akala-film.webp" alt=""><button type="button" class="film-replay">Replay</button></div>
+</div><button type="button" class="film-close" aria-label="Close the film">&times;</button></div>
 <script>
-(function(){var m=document.getElementById('film-modal'),f=m.querySelector('.film-frame'),last;
-function close(){m.hidden=true;f.innerHTML='';document.body.style.overflow='';if(last)last.focus();}
-document.querySelectorAll('.film[data-yt]').forEach(function(b){b.addEventListener('click',function(){last=b;
-f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&vq=hd1080" title="AKALA by Arada" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.film-close').focus();});});
+(function(){
+var m=document.getElementById('film-modal'),fr=m.querySelector('.film-frame'),end=m.querySelector('.film-end'),player=null,ready=false,queued=null,last=null,vid=null;
+window.onYouTubeIframeAPIReady=function(){ready=true;if(queued){var q=queued;queued=null;q();}};
+function api(cb){if(ready&&window.YT&&YT.Player)return cb();queued=cb;if(!document.getElementById('yt-api')){var s=document.createElement('script');s.id='yt-api';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}}
+function slot(){var d=document.getElementById('film-yt');if(!d){d=document.createElement('div');d.id='film-yt';fr.insertBefore(d,fr.firstChild);}return d;}
+function destroy(){if(player&&player.destroy){try{player.destroy();}catch(e){}}player=null;var f=fr.querySelector('iframe');if(f)f.remove();slot();}
+function build(){end.hidden=true;fr.classList.add('is-paused');slot();
+player=new YT.Player('film-yt',{host:'https://www.youtube-nocookie.com',videoId:vid,
+playerVars:{autoplay:1,controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},
+events:{onReady:function(e){e.target.playVideo();},
+onStateChange:function(e){if(e.data===0){finish();}else if(e.data===1||e.data===3){fr.classList.remove('is-paused');}else{fr.classList.add('is-paused');}}}});}
+function finish(){destroy();fr.classList.remove('is-paused');end.hidden=false;end.querySelector('.film-replay').focus();}
+function toggle(){if(!player||!player.getPlayerState)return;var st=player.getPlayerState();if(st===1||st===3){player.pauseVideo();}else{player.playVideo();}}
+function close(){destroy();end.hidden=true;fr.classList.remove('is-paused');m.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+document.querySelectorAll('.film[data-yt]').forEach(function(b){b.addEventListener('click',function(){last=b;vid=b.dataset.yt;m.hidden=false;document.body.style.overflow='hidden';api(build);});});
+m.querySelector('.film-shield').addEventListener('click',toggle);
+m.querySelector('.film-replay').addEventListener('click',function(){api(build);});
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('film-close'))close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});})();
+document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape')close();else if((e.key===' '||e.key==='k')&&end.hidden){e.preventDefault();toggle();}});
+})();
 </script>
 <section class="bt"><div class="wrap split">
 <img src="../assets/img/thai.webp" srcset="../assets/img/thai-640.webp 640w, ../assets/img/thai.webp 1300w" sizes="(max-width: 900px) 100vw, 50vw" alt="Residences on a green hillside in Phuket, Thailand" loading="lazy" decoding="async">
