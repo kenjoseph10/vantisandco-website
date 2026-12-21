@@ -391,3 +391,5 @@ p,li{text-wrap:pretty}
 @keyframes filmIn{from{opacity:0}to{opacity:1}}
 @media (max-width:960px){.screening{padding:60px 0 56px}.film img{aspect-ratio:16/9}.film-play{width:64px;height:64px}.film-cap{gap:8px;flex-direction:column}.film-cap h2{font-size:24px}.film-cap .film-meta{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.film img,.film-play,.film-modal{transition:none;animation:none}}
+.screening{background:var(--navy)}
+.film-cap .film-meta{color:rgba(247,243,235,.6)}
