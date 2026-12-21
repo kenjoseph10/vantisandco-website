@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../../assets/fonts/CrimsonText-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261221">
+<link rel="stylesheet" href="../../assets/site.css?v=20261221b">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -26,7 +26,7 @@
 <main>
 
 <div class="page-first">
-<img src="../../assets/img/dubai-insight.webp" srcset="../../assets/img/dubai-insight-640.webp 640w, ../../assets/img/dubai-insight-1280.webp 1280w, ../../assets/img/dubai-insight-1920.webp 1920w, ../../assets/img/dubai-insight.webp 2880w" sizes="100vw" alt="Sheikh Zayed Road and the Dubai skyline in soft morning haze" fetchpriority="high" class="band-img">
+<picture><source type="image/avif" srcset="../../assets/img/dubai-insight-640.avif 640w, ../../assets/img/dubai-insight-1280.avif 1280w, ../../assets/img/dubai-insight-1920.avif 1920w, ../../assets/img/dubai-insight.avif 2880w" sizes="100vw"><img src="../../assets/img/dubai-insight.webp" srcset="../../assets/img/dubai-insight-640.webp 640w, ../../assets/img/dubai-insight-1280.webp 1280w, ../../assets/img/dubai-insight-1920.webp 1920w, ../../assets/img/dubai-insight.webp 2880w" sizes="100vw" alt="Sheikh Zayed Road and the Dubai skyline in soft morning haze" fetchpriority="high" class="band-img"></picture>
 <div class="page-intro bg-cream"><div class="wrap grid2">
 <div><p class="eyebrow">Insights · Market Note</p><h1 class="h1">Understanding Dubai's direction.</h1></div>
 <div style="padding-top:12px"><p style="font-size:18px;color:var(--ink)">What D33, the Dubai 2040 Urban Master Plan and the Real Estate Sector Strategy 2033 tell a buyer, and what they do not.</p>
@@ -118,6 +118,6 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
 </script>
 <nav class="mob-cta" aria-label="Quick contact"><a href="../../confidential/index.html">Request Consultation</a><a href="https://wa.me/447405706286?text=Good%20day.%20I%20would%20like%20to%20request%20a%20confidential%20consultation%20with%20Vantis%20%26%20Co.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a></nav>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
-<script>(function(){var d={};function warm(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var doc=new DOMParser().parseFromString(t,'text/html');var h=doc.querySelector('img[fetchpriority=high]');if(!h)return;var im=new Image();var ss=h.getAttribute('srcset');if(ss){im.sizes=h.getAttribute('sizes')||'100vw';im.srcset=ss.split(',').map(function(c){c=c.trim().split(/\s+/);return new URL(c[0],u).href+(c[1]?' '+c[1]:'')}).join(', ');}else{im.src=new URL(h.getAttribute('src'),u).href;}}).catch(function(){});}function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);warm(u);}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});document.addEventListener('focusin',p,{passive:true});})();</script>
+<script>(function(){var d={};function warm(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var doc=new DOMParser().parseFromString(t,'text/html');var h=doc.querySelector('img[fetchpriority=high]');if(!h)return;var av=h.parentNode&&h.parentNode.tagName==='PICTURE'?h.parentNode.querySelector('source[type="image/avif"]'):null;if(av)h=av;var im=new Image();var ss=h.getAttribute('srcset');if(ss){im.sizes=h.getAttribute('sizes')||'100vw';im.srcset=ss.split(',').map(function(c){c=c.trim().split(/\s+/);return new URL(c[0],u).href+(c[1]?' '+c[1]:'')}).join(', ');}else{im.src=new URL(h.getAttribute('src'),u).href;}}).catch(function(){});}function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);warm(u);}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});document.addEventListener('focusin',p,{passive:true});})();</script>
 </body>
 </html>
