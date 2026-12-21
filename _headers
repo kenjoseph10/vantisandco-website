@@ -18,3 +18,9 @@
 
 /assets/downloads/*
   Cache-Control: public, max-age=86400
+
+https://vantisandco-website.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.vantisandco-website.pages.dev/*
+  X-Robots-Tag: noindex
