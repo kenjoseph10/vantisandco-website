@@ -12,7 +12,9 @@
 <meta property="og:site_name" content="Vantis &amp; Co">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/CrimsonText-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=20261221">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -26,7 +28,7 @@
 
 <div class="home-first">
 <section class="home-hero">
-<img src="assets/img/home-hero.webp" srcset="assets/img/home-hero-640.webp 640w, assets/img/home-hero-1280.webp 1280w, assets/img/home-hero.webp 2880w" sizes="100vw" alt="Dubai skyline at dusk across the water" fetchpriority="high">
+<img src="assets/img/home-hero.webp" srcset="assets/img/home-hero-640.webp 640w, assets/img/home-hero-1280.webp 1280w, assets/img/home-hero-1920.webp 1920w, assets/img/home-hero.webp 2880w" sizes="100vw" alt="Dubai skyline at dusk across the water" fetchpriority="high">
 <div class="over"><div class="wrap"><div class="txt">
 <p class="eyebrow">UAE &middot; Thailand &middot; Southern Africa</p>
 <h1>Disciplined advisory on international real estate.</h1>
@@ -66,7 +68,7 @@
 <div style="margin-top:12px"><div class="law"><p class="lbl">Law 8 · From <a href="book/index.html">The Discipline of Capital</a></p><p class="txt">Verify the permit before believing the pitch.</p></div></div>
 <p style="margin-top:34px"><a href="approach/index.html">Our Investment Approach</a></p>
 </div></section>
-<section style="padding:0 0 92px"><div class="wrap"><img src="assets/img/abu-dhabi-beach.webp" srcset="assets/img/abu-dhabi-beach-640.webp 640w, assets/img/abu-dhabi-beach-1280.webp 1280w, assets/img/abu-dhabi-beach.webp 2880w" sizes="100vw" alt="Etihad Towers, Abu Dhabi, in evening light" loading="lazy" decoding="async" class="wide"></div></section>
+<section style="padding:0 0 92px"><div class="wrap"><img src="assets/img/abu-dhabi-beach.webp" srcset="assets/img/abu-dhabi-beach-640.webp 640w, assets/img/abu-dhabi-beach-1280.webp 1280w, assets/img/abu-dhabi-beach-1920.webp 1920w, assets/img/abu-dhabi-beach.webp 2880w" sizes="100vw" alt="Etihad Towers, Abu Dhabi, in evening light" loading="lazy" decoding="async" class="wide"></div></section>
 <section class="bg-cream bt bb"><div class="wrap grid2">
 <div><p class="eyebrow">Our Philosophy</p><p class="lead-serif" style="font-size:24px">We look further than the opportunities offered to everyone.</p><p style="margin-top:14px">Protecting your money comes before growing it.</p></div>
 <div><p class="eyebrow">Our Approach</p><p class="lead-serif" style="font-size:24px">Decisions are made on the facts, not on market excitement.</p><p style="margin-top:14px"><a href="approach/index.html">Our Investment Approach</a></p></div>
@@ -128,5 +130,7 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
 });
 </script>
 <nav class="mob-cta" aria-label="Quick contact"><a href="confidential/index.html">Request Consultation</a><a href="https://wa.me/447405706286?text=Good%20day.%20I%20would%20like%20to%20request%20a%20confidential%20consultation%20with%20Vantis%20%26%20Co.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a></nav>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+<script>(function(){if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))return;var d={};function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);try{fetch(u,{credentials:'same-origin'})}catch(_){}}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});})();</script>
 </body>
 </html>
