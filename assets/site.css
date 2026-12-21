@@ -406,3 +406,5 @@ p,li{text-wrap:pretty}
 .film-replay{position:relative;background:rgba(15,27,46,.35);color:#F7F3EB;border:1px solid var(--gold);padding:14px 34px;font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .4s ease}
 .film-replay:hover,.film-replay:focus-visible{background:rgba(201,164,92,.2);outline:none}
 .film-close{z-index:5}
+
+picture{display:contents}
