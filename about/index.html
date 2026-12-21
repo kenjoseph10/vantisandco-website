@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/CrimsonText-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261221">
+<link rel="stylesheet" href="../assets/site.css?v=20261221b">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -26,7 +26,7 @@
 <main>
 
 <div class="page-first">
-<img src="../assets/img/about.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1280.webp 1280w, ../assets/img/about-1920.webp 1920w, ../assets/img/about.webp 2880w" sizes="100vw" alt="Curved white facade detail" fetchpriority="high" class="band-img">
+<picture><source type="image/avif" srcset="../assets/img/about-640.avif 640w, ../assets/img/about-1280.avif 1280w, ../assets/img/about-1920.avif 1920w, ../assets/img/about.avif 2880w" sizes="100vw"><img src="../assets/img/about.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1280.webp 1280w, ../assets/img/about-1920.webp 1920w, ../assets/img/about.webp 2880w" sizes="100vw" alt="Curved white facade detail" fetchpriority="high" class="band-img"></picture>
 <div class="page-intro bg-cream"><div class="wrap">
 <div class="grid2"><div><p class="eyebrow">About Us</p><h1 class="h1">Our Philosophy</h1></div>
 <div><p class="quote" style="font-size:24px">We look further than the opportunities offered to everyone.</p><p>Protecting your money comes before growing it.</p></div></div></div>
@@ -41,7 +41,7 @@
 <p class="quote">The three-market focus was not chosen from a map. It was built one relationship at a time, across the UAE, Thailand and Southern Africa.</p></div>
 </div></div></section>
 <section class="bg-navy bt-gold"><div class="wrap grid2" style="align-items:start">
-<img src="../assets/img/dome.webp" srcset="../assets/img/dome-640.webp 640w, ../assets/img/dome.webp 1300w" sizes="(max-width: 900px) 100vw, 50vw" alt="Glass roof seen from below" loading="lazy" decoding="async" class="frame">
+<picture><source type="image/avif" srcset="../assets/img/dome-640.avif 640w, ../assets/img/dome.avif 1300w" sizes="(max-width: 900px) 100vw, 50vw"><img src="../assets/img/dome.webp" srcset="../assets/img/dome-640.webp 640w, ../assets/img/dome.webp 1300w" sizes="(max-width: 900px) 100vw, 50vw" alt="Glass roof seen from below" loading="lazy" decoding="async" class="frame"></picture>
 <div class="on-dark"><p class="eyebrow" style="margin-top:-4px">Market Reality</p>
 <p>International property attracts a great deal of investment. Yet many projects are sold on sales incentives rather than sound numbers, with more attention on selling quickly than on the assumptions behind the return, the people involved and how openly the project is run.</p>
 <p>These gaps are rarely visible when you sign; they appear later, once your money is committed. Vantis &amp; Co was set up to close them before that point.</p>
@@ -72,6 +72,6 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
 </script>
 <nav class="mob-cta" aria-label="Quick contact"><a href="../confidential/index.html">Request Consultation</a><a href="https://wa.me/447405706286?text=Good%20day.%20I%20would%20like%20to%20request%20a%20confidential%20consultation%20with%20Vantis%20%26%20Co.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a></nav>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
-<script>(function(){var d={};function warm(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var doc=new DOMParser().parseFromString(t,'text/html');var h=doc.querySelector('img[fetchpriority=high]');if(!h)return;var im=new Image();var ss=h.getAttribute('srcset');if(ss){im.sizes=h.getAttribute('sizes')||'100vw';im.srcset=ss.split(',').map(function(c){c=c.trim().split(/\s+/);return new URL(c[0],u).href+(c[1]?' '+c[1]:'')}).join(', ');}else{im.src=new URL(h.getAttribute('src'),u).href;}}).catch(function(){});}function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);warm(u);}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});document.addEventListener('focusin',p,{passive:true});})();</script>
+<script>(function(){var d={};function warm(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var doc=new DOMParser().parseFromString(t,'text/html');var h=doc.querySelector('img[fetchpriority=high]');if(!h)return;var av=h.parentNode&&h.parentNode.tagName==='PICTURE'?h.parentNode.querySelector('source[type="image/avif"]'):null;if(av)h=av;var im=new Image();var ss=h.getAttribute('srcset');if(ss){im.sizes=h.getAttribute('sizes')||'100vw';im.srcset=ss.split(',').map(function(c){c=c.trim().split(/\s+/);return new URL(c[0],u).href+(c[1]?' '+c[1]:'')}).join(', ');}else{im.src=new URL(h.getAttribute('src'),u).href;}}).catch(function(){});}function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);warm(u);}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});document.addEventListener('focusin',p,{passive:true});})();</script>
 </body>
 </html>
