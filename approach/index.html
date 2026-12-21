@@ -11,7 +11,9 @@
 <meta property="og:site_name" content="Vantis &amp; Co">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="../assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/CrimsonText-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261221">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -24,7 +26,7 @@
 <main>
 
 <div class="page-first">
-<img src="../assets/img/approach-lens.webp" srcset="../assets/img/approach-lens-640.webp 640w, ../assets/img/approach-lens-1280.webp 1280w, ../assets/img/approach-lens.webp 2795w" sizes="100vw" alt="Circular glass dome seen from below" fetchpriority="high" class="band-img">
+<img src="../assets/img/approach-lens.webp" srcset="../assets/img/approach-lens-640.webp 640w, ../assets/img/approach-lens-1280.webp 1280w, ../assets/img/approach-lens-1920.webp 1920w, ../assets/img/approach-lens.webp 2795w" sizes="100vw" alt="Circular glass dome seen from below" fetchpriority="high" class="band-img">
 <div class="page-intro bg-cream"><div class="wrap">
 <p class="eyebrow">Investment Approach</p>
 <h1 class="h1" style="max-width:760px">The firm puts lasting value before sales volume, your interests before promotion, and careful work before speculation.</h1>
@@ -68,5 +70,7 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
 });
 </script>
 <nav class="mob-cta" aria-label="Quick contact"><a href="../confidential/index.html">Request Consultation</a><a href="https://wa.me/447405706286?text=Good%20day.%20I%20would%20like%20to%20request%20a%20confidential%20consultation%20with%20Vantis%20%26%20Co.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a></nav>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+<script>(function(){if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))return;var d={};function p(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download')||a.origin!==location.origin||/\/assets\//.test(a.pathname)||a.pathname===location.pathname)return;var u=a.href.split('#')[0];if(d[u])return;d[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);try{fetch(u,{credentials:'same-origin'})}catch(_){}}document.addEventListener('mouseover',p,{passive:true});document.addEventListener('touchstart',p,{passive:true});})();</script>
 </body>
 </html>
