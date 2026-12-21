@@ -408,3 +408,9 @@ p,li{text-wrap:pretty}
 .film-close{z-index:5}
 
 picture{display:contents}
+
+/* Focus outline: hidden for mouse and touch, subtle gold for keyboard users */
+a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
