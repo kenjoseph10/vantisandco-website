@@ -61,7 +61,8 @@
 <button type="button" class="film-shield" aria-label="Pause or play the film"></button>
 <span class="film-paused" aria-hidden="true"></span>
 <div class="film-end" hidden><img src="../assets/img/akala-film.webp" alt=""><button type="button" class="film-replay">Replay</button></div>
-</div><button type="button" class="film-close" aria-label="Close the film">&times;</button></div>
+</div><div class="film-bar"><button type="button" class="film-btn film-pp" aria-label="Pause the film">Pause</button><button type="button" class="film-btn film-snd" aria-label="Turn sound off">Sound off</button></div><button type="button" class="film-close" aria-label="Close the film">&times;</button></div>
+<style>.film-modal{flex-direction:column}.film-bar{width:min(92vw,calc(86vh*16/9));display:flex;justify-content:space-between;margin-top:14px}.film-btn{background:none;border:1px solid rgba(201,164,92,.55);color:#F7F3EB;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px;cursor:pointer;transition:background .3s ease}.film-btn:hover{background:rgba(201,164,92,.18)}.film-frame{max-height:80vh}</style>
 <script>
 (function(){
 var m=document.getElementById('film-modal'),fr=m.querySelector('.film-frame'),end=m.querySelector('.film-end'),player=null,ready=false,queued=null,last=null,vid=null;
@@ -73,12 +74,16 @@ function build(){end.hidden=true;fr.classList.add('is-paused');slot();
 player=new YT.Player('film-yt',{host:'https://www.youtube-nocookie.com',videoId:vid,
 playerVars:{autoplay:1,controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},
 events:{onReady:function(e){e.target.playVideo();},
-onStateChange:function(e){if(e.data===0){finish();}else if(e.data===1||e.data===3){fr.classList.remove('is-paused');}else{fr.classList.add('is-paused');}}}});}
+onStateChange:function(e){if(e.data===0){finish();}else if(e.data===1||e.data===3){fr.classList.remove('is-paused');label(true);}else{fr.classList.add('is-paused');label(false);}}}});}
+function label(p){var b=m.querySelector('.film-pp');b.textContent=p?'Pause':'Play';b.setAttribute('aria-label',p?'Pause the film':'Play the film');}
+function sound(){if(!player||!player.isMuted)return;var s=m.querySelector('.film-snd');if(player.isMuted()){player.unMute();s.textContent='Sound off';s.setAttribute('aria-label','Turn sound off');}else{player.mute();s.textContent='Sound on';s.setAttribute('aria-label','Turn sound on');}}
 function finish(){destroy();fr.classList.remove('is-paused');end.hidden=false;end.querySelector('.film-replay').focus();}
 function toggle(){if(!player||!player.getPlayerState)return;var st=player.getPlayerState();if(st===1||st===3){player.pauseVideo();}else{player.playVideo();}}
 function close(){destroy();end.hidden=true;fr.classList.remove('is-paused');m.hidden=true;document.body.style.overflow='';if(last)last.focus();}
 document.querySelectorAll('.film[data-yt]').forEach(function(b){b.addEventListener('click',function(){last=b;vid=b.dataset.yt;m.hidden=false;document.body.style.overflow='hidden';api(build);});});
 m.querySelector('.film-shield').addEventListener('click',toggle);
+m.querySelector('.film-pp').addEventListener('click',toggle);
+m.querySelector('.film-snd').addEventListener('click',sound);
 m.querySelector('.film-replay').addEventListener('click',function(){api(build);});
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('film-close'))close();});
 document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape')close();else if((e.key===' '||e.key==='k')&&end.hidden){e.preventDefault();toggle();}});
