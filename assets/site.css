@@ -416,3 +416,6 @@ a:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text
 a:focus-visible img{opacity:.85}
 button:focus-visible{filter:brightness(1.12)}
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+
+/* picture wrappers: keep <source> out of grid/flex layouts */
+picture>source{display:none}
